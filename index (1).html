@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FF6B1A">
+<title>StreakFire – Build habits that last</title>
+<!-- Browser tab icon (the StreakFire logo) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FFC933'/%3E%3Cstop offset='.5' stop-color='%23FF6B1A'/%3E%3Cstop offset='1' stop-color='%23E8312F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cg transform='translate(12 12) scale(1.67)'%3E%3Cpath fill='white' d='M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#FF6B1A; --red:#E8312F; --yellow:#FFC933;
+    --bg:#FFF8F0; --card:#FFFFFF; --text:#2B1A10; --muted:#8C7A6B; --line:#F1E3D3;
+    --grad:linear-gradient(135deg,#FF6B1A,#E8312F);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:96px}
+  button{font-family:inherit;cursor:pointer}
+  .ic{display:block;flex-shrink:0}
+
+  /* ================= LOGIN / WELCOME SCREEN ================= */
+  .login{min-height:100vh;display:flex;flex-direction:column;position:relative;overflow:hidden;
+    background:linear-gradient(165deg,#FFC933 0%,#FF6B1A 48%,#E8312F 100%)}
+  .login:before,.login:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+  .login:before{width:300px;height:300px;top:-110px;right:-90px}
+  .login:after{width:200px;height:200px;top:150px;left:-90px}
+  .hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;
+    padding:56px 24px 34px;position:relative;z-index:1}
+  .tile{width:96px;height:96px;border-radius:28px;background:#fff;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 14px 34px rgba(120,20,0,.35);margin-bottom:22px}
+  .brand{font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1.1}
+  .tag{font-size:16px;font-weight:500;margin-top:8px;opacity:.96}
+  .panel{background:#fff;border-radius:30px 30px 0 0;padding:28px 22px 20px;position:relative;z-index:1;box-shadow:0 -12px 34px rgba(0,0,0,.14)}
+  .feat{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .fi{width:42px;height:42px;border-radius:13px;background:#FFF1E3;color:var(--orange);display:flex;align-items:center;justify-content:center}
+  .feat b{display:block;font-size:14px;font-weight:600}
+  .feat span{font-size:12.5px;color:var(--muted)}
+  .gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:22px;padding:14px;
+    background:#fff;color:#2B1A10;border:1.5px solid #E6D9CC;border-radius:16px;font-size:16px;font-weight:600;
+    box-shadow:0 3px 10px rgba(0,0,0,.08)}
+  .gbtn:active{transform:scale(.985)}
+  .legal{text-align:center;font-size:11.5px;color:var(--muted);margin:16px 0 0}
+
+  /* ================= HEADER ================= */
+  header{background:linear-gradient(135deg,var(--orange),var(--red));color:#fff;padding:14px 14px 16px;
+    border-radius:0 0 26px 26px;box-shadow:0 6px 18px rgba(232,49,47,.28)}
+  .top{display:flex;align-items:center;justify-content:space-between}
+  .brandrow{display:flex;align-items:center;gap:10px}
+  .mini{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);
+    display:flex;align-items:center;justify-content:center;color:#fff}
+  .wm{font-size:19px;font-weight:700;letter-spacing:-.4px;line-height:1.1}
+  .hi{font-size:12px;opacity:.9;font-weight:500}
+  .who{display:flex;align-items:center;gap:8px}
+  .who img{width:34px;height:34px;border-radius:50%;border:2px solid var(--yellow);object-fit:cover}
+  .iconbtn{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:12px;width:36px;height:36px;display:flex;align-items:center;justify-content:center}
+  .weeknav{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px}
+  .weeknav button{background:rgba(255,255,255,.22);color:#fff;border:0;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center}
+  .weeknav button:disabled{opacity:.35}
+  .weeknav span{font-weight:600;font-size:15px}
+  .bar{height:12px;background:rgba(255,255,255,.28);border-radius:8px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--yellow);border-radius:8px;transition:width .3s}
+  .barlabel{font-size:12.5px;margin-top:7px;opacity:.95;font-weight:500}
+
+  /* ================= WEEK GRID ================= */
+  main{padding:14px 10px}
+  .row{display:grid;grid-template-columns:1fr repeat(7,34px);align-items:center;
+    background:var(--card);border-radius:16px;padding:9px 6px 9px 12px;margin-bottom:9px;box-shadow:0 1px 5px rgba(80,40,0,.07)}
+  .row.head{background:transparent;box-shadow:none;padding-top:0;padding-bottom:2px}
+  .dl{font-size:11px;font-weight:700;text-align:center;color:var(--muted);padding:4px 0;border-radius:8px}
+  .dl.today{background:var(--yellow);color:#5a3500}
+  .hname{background:none;border:0;text-align:left;padding:0;color:var(--text);font-size:13.5px;font-weight:600;line-height:1.3;
+    display:flex;align-items:flex-start;gap:9px}
+  .hico{width:30px;height:30px;border-radius:10px;background:#FFF1E3;color:var(--orange);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .htxt small{display:flex;align-items:center;gap:4px;font-weight:500;color:var(--muted);font-size:11px;margin-top:2px}
+  .htxt small .fl{color:var(--orange)}
+  .cell{display:flex;justify-content:center;align-items:center;height:38px}
+  .cell.todaycol{background:#FFF1C9;border-radius:10px}
+  .box{width:26px;height:26px;border-radius:50%;border:2px solid #E3CDB5;background:#fff;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+  .box.done{background:var(--grad);border-color:transparent}
+  .box:disabled{opacity:.35;cursor:not-allowed}
+  .dash{color:#CDBBA8;font-size:16px}
+  .empty{text-align:center;color:var(--muted);padding:44px 24px;line-height:1.7;font-size:14px}
+  .empty .eic{width:68px;height:68px;border-radius:50%;background:#FFF1E3;color:var(--orange);margin:0 auto 14px;display:flex;align-items:center;justify-content:center}
+
+  /* ================= ADD BUTTON ================= */
+  .fab{position:fixed;left:16px;bottom:18px;width:58px;height:58px;border-radius:50%;border:0;color:#fff;
+    background:var(--grad);box-shadow:0 8px 20px rgba(232,49,47,.45);display:flex;align-items:center;justify-content:center}
+
+  /* ================= POPUP ================= */
+  .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+  .sheet{background:#fff;width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:20px 16px 24px;max-height:92vh;overflow:auto}
+  .sheet h3{margin:0 0 6px;font-size:19px}
+  .sheet label{display:block;font-size:12.5px;font-weight:600;margin:14px 0 6px;color:var(--muted)}
+  .sheet input,.sheet select{width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#fff;color:var(--text)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:2px solid var(--line);background:#fff;border-radius:18px;padding:8px 12px;font-size:13px;font-weight:600;color:var(--muted)}
+  .chip.on{background:var(--yellow);border-color:var(--yellow);color:#5a3500}
+  .preset{background:none;border:0;color:var(--red);font-weight:700;font-size:13px;padding:8px 8px 0 0}
+  .btns{display:flex;gap:8px;margin-top:20px}
+  .btns button{flex:1;padding:13px;border-radius:14px;border:0;font-size:15px;font-weight:700}
+  .b-save{background:var(--grad);color:#fff}
+  .b-cancel{background:var(--line);color:var(--text)}
+  .b-del{background:#fff;color:var(--red);border:2px solid var(--red)!important}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#2B1A10;color:#fff;padding:10px 16px;
+    border-radius:20px;font-size:14px;z-index:30;max-width:90%}
+</style>
+</head>
+<body>
+<!-- Hidden gradient used to paint the logo flame -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFC933"/><stop offset=".5" stop-color="#FF6B1A"/><stop offset="1" stop-color="#E8312F"/>
+    </linearGradient>
+  </defs>
+</svg>
+<div id="main"></div>
+<div id="modal"></div>
+
+<script type="module">
+// ============================================================
+//  1. FIREBASE SETUP  (your own project settings)
+// ============================================================
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot,
+         arrayUnion, arrayRemove, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB2Wv_LFB1tky-JCJ39D7uaNScpGpTx51I",
+  authDomain: "streakfire-ac75b.firebaseapp.com",
+  projectId: "streakfire-ac75b",
+  storageBucket: "streakfire-ac75b.firebasestorage.app",
+  messagingSenderId: "425241495270",
+  appId: "1:425241495270:web:cad2b3ade33131a47cdd27"
+};
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+
+// ============================================================
+//  2. ICON SET  (clean line icons, open-source "Lucide" style, free to use)
+// ============================================================
+const P = {
+  flame:   `<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>`,
+  check:   `<path d="M20 6 9 17l-5-5"/>`,
+  plus:    `<path d="M5 12h14M12 5v14"/>`,
+  left:    `<path d="m15 18-6-6 6-6"/>`,
+  right:   `<path d="m9 18 6-6-6-6"/>`,
+  logout:  `<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>`,
+  calcheck:`<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>`,
+  users:   `<circle cx="9" cy="7" r="4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`,
+  trophy:  `<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-1.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98 1.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>`,
+  // category icons
+  Health:  `<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>`,
+  Fitness: `<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>`,
+  Study:   `<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>`,
+  Mind:    `<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>`,
+  Work:    `<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>`,
+  Other:   `<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>`
+};
+// icon(name, size, strokeWidth)
+const icon = (n, s=20, w=2) =>
+  `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||P.Other}</svg>`;
+// small filled flame (used for streaks)
+const flameFill = (s=13) =>
+  `<svg class="ic fl" width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">${P.flame}</svg>`;
+// the StreakFire logo flame: white (for the header) or brand gradient (for the welcome screen)
+const logoWhite = (s=24) =>
+  `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round" aria-hidden="true">${P.flame}</svg>`;
+const logoColor = (s=56) =>
+  `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="url(#fg)" stroke="url(#fg)" stroke-width="1" stroke-linejoin="round" aria-hidden="true">${P.flame}</svg>`;
+// official multi-colour Google "G"
+const GOOGLE = `<svg class="ic" width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
+
+// ============================================================
+//  3. APP STATE (what the app remembers while it is open)
+// ============================================================
+let user = null;          // logged-in person
+let habits = [];          // list of habits
+let days = {};            // { "2026-12-10": ["habitId1", ...] }  = what was ticked
+let weekOffset = 0;       // 0 = this week, -1 = last week ...
+let unsubs = [];          // live-listeners we must stop on logout
+
+const DAY_NAMES = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const CATS = ["Health","Fitness","Study","Mind","Work","Other"];
+
+// ============================================================
+//  4. SMALL HELPER FUNCTIONS
+// ============================================================
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const key = (d) => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const dayIdx = (d) => (d.getDay()+6)%7;          // Monday = 0 ... Sunday = 6
+const isDone = (hid,k) => (days[k]||[]).includes(hid);
+
+function toast(msg){
+  const t=document.createElement("div"); t.className="toast"; t.textContent=msg;
+  document.body.appendChild(t); setTimeout(()=>t.remove(),3500);
+}
+
+function weekDates(){
+  const now = new Date(); now.setHours(0,0,0,0);
+  const mon = new Date(now); mon.setDate(now.getDate() - dayIdx(now) + weekOffset*7);
+  return Array.from({length:7}, (_,i)=>{ const d=new Date(mon); d.setDate(mon.getDate()+i); return d; });
+}
+
+// Streak = scheduled days completed in a row (today not yet done does not break it)
+function streak(h){
+  const d = new Date(); d.setHours(0,0,0,0);
+  let s = 0;
+  for(let i=0;i<400;i++){
+    if(h.days.includes(dayIdx(d))){
+      if(isDone(h.id,key(d))) s++;
+      else if(i>0) break;
+    }
+    d.setDate(d.getDate()-1);
+  }
+  return s;
+}
+
+// ============================================================
+//  5. LOGIN / LOGOUT
+// ============================================================
+async function login(){
+  try{
+    await signInWithPopup(auth, new GoogleAuthProvider());
+  }catch(e){
+    console.error(e);
+    if(e.code==="auth/unauthorized-domain") toast("This website is not allowed in Firebase (Step 8).");
+    else if(e.code==="auth/popup-blocked") toast("Popup blocked. Allow popups for this site and try again.");
+    else if(e.code!=="auth/popup-closed-by-user" && e.code!=="auth/cancelled-popup-request") toast("Login problem: "+(e.code||e.message));
+  }
+}
+
+onAuthStateChanged(auth, async (u)=>{
+  user = u;
+  unsubs.forEach(f=>f()); unsubs=[]; habits=[]; days={};
+  if(!u){ render(); return; }
+
+  try{
+    await setDoc(doc(db,"users",u.uid), { name:u.displayName||"Friend", photo:u.photoURL||"", email:u.email||"" }, {merge:true});
+  }catch(e){ console.error(e); }
+
+  unsubs.push(onSnapshot(collection(db,"users",u.uid,"habits"), (snap)=>{
+    habits = snap.docs.map(d=>({id:d.id, ...d.data()})).sort((a,b)=>(a.order||0)-(b.order||0));
+    render();
+  }, (e)=>{ console.error(e); toast("Cannot read habits. Did you publish the Firestore rules (Step 9)?"); }));
+
+  unsubs.push(onSnapshot(collection(db,"users",u.uid,"days"), (snap)=>{
+    days = {}; snap.forEach(d=>{ days[d.id] = d.data().done || []; });
+    render();
+  }, (e)=>console.error(e)));
+
+  render();
+});
+
+// ============================================================
+//  6. DRAWING THE SCREEN
+// ============================================================
+function render(){
+  const el = $("main");
+
+  // ---------- Welcome / login screen ----------
+  if(!user){
+    el.innerHTML = `
+      <div class="login">
+        <div class="hero">
+          <div class="tile">${logoColor(60)}</div>
+          <div class="brand">StreakFire</div>
+          <div class="tag">Build habits that last.</div>
+        </div>
+        <div class="panel">
+          <div class="feat"><div class="fi">${icon("calcheck",22)}</div>
+            <div><b>Track every day</b><span>A simple weekly grid for all your habits</span></div></div>
+          <div class="feat"><div class="fi">${icon("flame",22)}</div>
+            <div><b>Grow your streak</b><span>Stay consistent and earn badges</span></div></div>
+          <div class="feat"><div class="fi">${icon("trophy",22)}</div>
+            <div><b>Compete with friends</b><span>Leaderboard and challenges, your habits stay private</span></div></div>
+          <button class="gbtn" data-a="login">${GOOGLE}<span>Continue with Google</span></button>
+          <p class="legal">Free to use &nbsp;•&nbsp; © 2026 StreakFire</p>
+        </div>
+      </div>`;
+    return;
+  }
+
+  // ---------- Main screen ----------
+  const dates = weekDates();
+  const todayK = key(new Date());
+
+  let total=0, done=0;
+  habits.forEach(h=>dates.forEach(d=>{
+    if(h.days.includes(dayIdx(d))){ total++; if(isDone(h.id,key(d))) done++; }
+  }));
+  const pct = total ? Math.round(done/total*100) : 0;
+
+  const fmt = (d)=>d.toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+  const label = weekOffset===0 ? "This week" : (weekOffset===-1 ? "Last week" : fmt(dates[0])+" – "+fmt(dates[6]));
+  const first = (user.displayName||"Friend").split(" ")[0];
+
+  let rows = "";
+  if(!habits.length){
+    rows = `<div class="empty"><div class="eic">${icon("flame",32)}</div>
+      <b>No habits yet</b><br>Tap the <b>+</b> button to add your first habit.</div>`;
+  } else {
+    rows = habits.map(h=>{
+      const s = streak(h);
+      const cells = dates.map(d=>{
+        const k = key(d), tc = (k===todayK) ? " todaycol" : "";
+        if(!h.days.includes(dayIdx(d))) return `<div class="cell${tc}"><span class="dash">–</span></div>`;
+        const future = k > todayK;
+        const on = isDone(h.id,k);
+        return `<div class="cell${tc}"><button class="box${on?" done":""}" data-a="tick" data-h="${h.id}" data-k="${k}" ${future?"disabled":""} aria-label="Mark done">${on?icon("check",15,3.5):""}</button></div>`;
+      }).join("");
+      return `<div class="row">
+        <button class="hname" data-a="edit" data-h="${h.id}">
+          <span class="hico">${icon(h.cat,17)}</span>
+          <span class="htxt">${esc(h.name)}
+            <small>${flameFill(12)} ${s} day${s===1?"":"s"}${h.note?" · "+esc(h.note):""}</small></span>
+        </button>
+        ${cells}</div>`;
+    }).join("");
+  }
+
+  const headCells = dates.map((d,i)=>`<div class="dl${key(d)===todayK?" today":""}">${DAY_NAMES[i]}</div>`).join("");
+
+  el.innerHTML = `
+    <header>
+      <div class="top">
+        <div class="brandrow">
+          <div class="mini">${logoWhite(22)}</div>
+          <div><div class="wm">StreakFire</div><div class="hi">Hi, ${esc(first)}</div></div>
+        </div>
+        <div class="who">${user.photoURL?`<img src="${esc(user.photoURL)}" alt="" referrerpolicy="no-referrer">`:""}
+          <button class="iconbtn" data-a="logout" aria-label="Log out">${icon("logout",18)}</button></div>
+      </div>
+      <div class="weeknav">
+        <button data-a="prev" aria-label="Previous week">${icon("left",20,2.5)}</button>
+        <span>${label}</span>
+        <button data-a="next" aria-label="Next week" ${weekOffset>=0?"disabled":""}>${icon("right",20,2.5)}</button>
+      </div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="barlabel">${done} of ${total} done · ${pct}%</div>
+    </header>
+    <main>
+      <div class="row head"><div></div>${headCells}</div>
+      ${rows}
+    </main>
+    <button class="fab" data-a="add" aria-label="Add habit">${icon("plus",30,2.5)}</button>`;
+}
+
+// ============================================================
+//  7. ADD / EDIT HABIT POPUP
+// ============================================================
+function openModal(habit){
+  const isEdit = !!habit;
+  const h = habit || { name:"", cat:"Health", days:[0,1,2,3,4,5,6], note:"" };
+  $("modal").innerHTML = `
+    <div class="ov"><div class="sheet" data-id="${isEdit?h.id:""}">
+      <h3>${isEdit?"Edit habit":"New habit"}</h3>
+      <label>Habit name</label>
+      <input id="f-name" maxlength="40" placeholder="e.g. Study 1 hour" value="${esc(h.name)}">
+      <label>Category</label>
+      <select id="f-cat">${CATS.map(c=>`<option value="${c}" ${c===h.cat?"selected":""}>${c}</option>`).join("")}</select>
+      <label>Which days?</label>
+      <div class="chips">${DAY_NAMES.map((n,i)=>`<button type="button" class="chip${h.days.includes(i)?" on":""}" data-a="chip" data-i="${i}">${n}</button>`).join("")}</div>
+      <button type="button" class="preset" data-a="preset" data-p="all">Every day</button>
+      <button type="button" class="preset" data-a="preset" data-p="week">Mon–Fri</button>
+      <button type="button" class="preset" data-a="preset" data-p="end">Weekend</button>
+      <label>Goal or note (optional)</label>
+      <input id="f-note" maxlength="60" placeholder="e.g. 8 glasses of water" value="${esc(h.note||"")}">
+      <div class="btns">
+        <button class="b-cancel" data-a="close">Cancel</button>
+        ${isEdit?`<button class="b-del" data-a="delete">Delete</button>`:""}
+        <button class="b-save" data-a="save">Save</button>
+      </div>
+    </div></div>`;
+}
+const closeModal = ()=>{ $("modal").innerHTML=""; };
+
+async function saveHabit(){
+  const sheet = document.querySelector(".sheet"); if(!sheet) return;
+  const name = $("f-name").value.trim();
+  const sel  = [...document.querySelectorAll(".chip.on")].map(c=>+c.dataset.i);
+  if(!name){ toast("Please type a habit name."); return; }
+  if(!sel.length){ toast("Pick at least one day."); return; }
+  const data = { name, cat:$("f-cat").value, days:sel, note:$("f-note").value.trim() };
+  const id = sheet.dataset.id;
+  try{
+    if(id) await updateDoc(doc(db,"users",user.uid,"habits",id), data);
+    else   await addDoc(collection(db,"users",user.uid,"habits"), { ...data, order:Date.now(), createdAt:serverTimestamp() });
+    closeModal();
+  }catch(e){ console.error(e); toast("Could not save: "+(e.code||e.message)); }
+}
+
+// ============================================================
+//  8. BUTTON CLICKS (one listener handles everything)
+// ============================================================
+document.addEventListener("click", async (e)=>{
+  const t = e.target.closest("[data-a]"); if(!t) return;
+  const a = t.dataset.a;
+
+  if(a==="login")  return login();
+  if(a==="logout") return signOut(auth);
+  if(a==="prev")   { weekOffset--; return render(); }
+  if(a==="next")   { if(weekOffset<0){ weekOffset++; render(); } return; }
+  if(a==="add")    return openModal(null);
+  if(a==="edit")   return openModal(habits.find(h=>h.id===t.dataset.h));
+  if(a==="close")  return closeModal();
+  if(a==="save")   return saveHabit();
+  if(a==="chip")   return t.classList.toggle("on");
+  if(a==="preset"){
+    const set = {all:[0,1,2,3,4,5,6], week:[0,1,2,3,4], end:[5,6]}[t.dataset.p];
+    document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on", set.includes(+c.dataset.i)));
+    return;
+  }
+  if(a==="delete"){
+    const id = document.querySelector(".sheet").dataset.id;
+    if(confirm("Delete this habit? Its history will be hidden.")){
+      try{ await deleteDoc(doc(db,"users",user.uid,"habits",id)); closeModal(); }
+      catch(err){ toast("Could not delete: "+(err.code||err.message)); }
+    }
+    return;
+  }
+  if(a==="tick"){
+    const hid=t.dataset.h, k=t.dataset.k;
+    try{
+      await setDoc(doc(db,"users",user.uid,"days",k),
+        { done: isDone(hid,k) ? arrayRemove(hid) : arrayUnion(hid) }, { merge:true });
+    }catch(err){ toast("Could not save tick: "+(err.code||err.message)); }
+  }
+});
+
+render();
+</script>
+</body>
+</html>
